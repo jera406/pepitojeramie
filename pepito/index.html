@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Amaya View – Beach Wedding Reception | CDO</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@200;300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --sand: #f5ede0;
+      --ocean: #1a5f7a;
+      --seafoam: #57a0a8;
+      --coral: #e07b60;
+      --gold: #c9a84c;
+      --white: #fff;
+      --dark: #0d2335;
+      --light-glass: rgba(255,255,255,0.12);
+      --blur-glass: blur(14px);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: 'Josefin Sans', sans-serif; background: var(--dark); color: var(--white); overflow-x: hidden; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+
+    /* ── PAGE SYSTEM ── */
+    .page { display: none; min-height: 100vh; }
+    .page.active { display: block; }
+
+    /* ── NAVBAR ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1rem 4rem;
+      backdrop-filter: var(--blur-glass); -webkit-backdrop-filter: var(--blur-glass);
+      background: rgba(13,35,53,0.75); border-bottom: 1px solid rgba(201,168,76,0.25);
+      transition: background 0.4s;
+    }
+    nav.scrolled { background: rgba(13,35,53,0.97); }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif; font-size: 1.6rem;
+      font-style: italic; color: var(--gold); letter-spacing: 1px; text-decoration: none; cursor: pointer;
+    }
+    .nav-logo span { font-style: normal; color: var(--white); font-size: 0.75rem; display: block; letter-spacing: 4px; font-family: 'Josefin Sans', sans-serif; text-transform: uppercase; }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; align-items: center; }
+    .nav-links a {
+      text-decoration: none; color: rgba(255,255,255,0.8);
+      font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; transition: color 0.3s; cursor: pointer;
+    }
+    .nav-links a:hover, .nav-links a.active-link { color: var(--gold); }
+    .nav-book-btn { background: var(--gold); color: var(--dark) !important; padding: 0.6rem 1.5rem; font-weight: 600 !important; letter-spacing: 2px !important; }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; }
+    .hamburger span { width: 26px; height: 2px; background: var(--gold); display: block; transition: 0.3s; }
+
+    /* ── PAGE BG SLIDESHOW (shared) ── */
+    .page-bg-slideshow { position: fixed; inset: 0; z-index: -1; }
+    .page-bg-slide {
+      position: absolute; inset: 0; background-size: cover; background-position: center;
+      opacity: 0; transition: opacity 1.8s ease-in-out;
+      animation: kenburns 14s ease-in-out infinite alternate;
+    }
+    .page-bg-slide.active { opacity: 1; }
+    @keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
+    .page-bg-overlay {
+      position: fixed; inset: 0; z-index: -1;
+      background: linear-gradient(to bottom, rgba(13,35,53,0.75) 0%, rgba(13,35,53,0.55) 50%, rgba(13,35,53,0.9) 100%);
+    }
+
+    /* ── SECTION BASE ── */
+    section { padding: 7rem 2rem; }
+    .section-label { font-size: 0.62rem; letter-spacing: 5px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.8rem; }
+    .section-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.2rem, 5vw, 3.8rem); font-weight: 300; line-height: 1.15; margin-bottom: 1.5rem; }
+    .section-line { width: 60px; height: 1px; background: var(--gold); margin: 1.2rem auto 2rem; }
+
+    /* ── HERO ── */
+    #home-page { position: relative; }
+    .hero-wrap { position: relative; height: 100vh; min-height: 600px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+    .hero-slideshow { position: absolute; inset: 0; z-index: 0; }
+    .hero-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 1.6s ease-in-out; animation: kenburns 12s ease-in-out infinite alternate; }
+    .hero-slide.active { opacity: 1; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(13,35,53,0.35) 0%, rgba(13,35,53,0.15) 40%, rgba(13,35,53,0.7) 100%); z-index: 1; }
+    .hero-content { position: relative; z-index: 2; text-align: center; padding: 2rem; animation: fadeUp 1.2s ease forwards; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+    .hero-eyebrow { font-size: 0.68rem; letter-spacing: 6px; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+    .hero-title { font-family: 'Cormorant Garamond', serif; font-size: clamp(3rem, 8vw, 6.5rem); font-weight: 300; line-height: 1.05; letter-spacing: -1px; margin-bottom: 1.2rem; }
+    .hero-title em { font-style: italic; color: var(--gold); }
+    .hero-sub { font-size: 0.85rem; letter-spacing: 3px; color: rgba(255,255,255,0.75); text-transform: uppercase; margin-bottom: 2.5rem; }
+    .btn-primary { display: inline-block; padding: 1rem 2.8rem; background: transparent; border: 1px solid var(--gold); color: var(--gold); font-family: 'Josefin Sans', sans-serif; font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: all 0.35s; }
+    .btn-primary:hover { background: var(--gold); color: var(--dark); }
+    .btn-solid { background: var(--gold); color: var(--dark); }
+    .btn-solid:hover { background: transparent; color: var(--gold); }
+    .scroll-indicator { position: absolute; bottom: 2.5rem; left: 50%; transform: translateX(-50%); z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 0.4rem; opacity: 0.6; animation: bounce 2s infinite; }
+    .scroll-indicator span { font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase; }
+    .scroll-indicator::after { content: ''; width: 1px; height: 50px; background: var(--gold); display: block; }
+    @keyframes bounce { 0%,100% { transform: translateX(-50%) translateY(0); } 50% { transform: translateX(-50%) translateY(8px); } }
+
+    /* ── FEATURES SECTION (Home) ── */
+    #features {
+      background: linear-gradient(135deg, var(--dark) 0%, #0a1e2e 100%);
+      padding: 6rem 2rem;
+    }
+    #features .section-title, #features .section-label { text-align: center; display: block; }
+    #features .section-line { margin: 1.2rem auto 3rem; }
+    .features-intro { max-width: 700px; margin: 0 auto 4rem; text-align: center; color: rgba(255,255,255,0.65); font-size: 0.9rem; line-height: 1.9; }
+    .features-cards {
+      max-width: 1300px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem;
+    }
+    .feat-card {
+      position: relative; overflow: hidden; cursor: pointer;
+      border: 1px solid rgba(201,168,76,0.2);
+      transition: border-color 0.4s, transform 0.4s;
+    }
+    .feat-card:hover { border-color: var(--gold); transform: translateY(-8px); }
+    .feat-img { width: 100%; height: 280px; object-fit: cover; display: block; transition: transform 0.6s ease; filter: brightness(0.85); }
+    .feat-card:hover .feat-img { transform: scale(1.07); filter: brightness(1); }
+    .feat-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(13,35,53,0.95) 0%, rgba(13,35,53,0.3) 60%, transparent 100%);
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 2rem;
+      transition: opacity 0.4s;
+    }
+    .feat-tag { font-size: 0.58rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.5rem; }
+    .feat-name { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; font-weight: 300; margin-bottom: 0.5rem; }
+    .feat-desc { font-size: 0.75rem; color: rgba(255,255,255,0.7); line-height: 1.6; margin-bottom: 1.2rem; max-height: 0; overflow: hidden; transition: max-height 0.4s ease; }
+    .feat-card:hover .feat-desc { max-height: 100px; }
+    .feat-book-btn {
+      display: inline-block; padding: 0.65rem 1.5rem; background: var(--gold); color: var(--dark);
+      font-family: 'Josefin Sans', sans-serif; font-size: 0.65rem; letter-spacing: 2px;
+      text-transform: uppercase; border: none; cursor: pointer; font-weight: 600;
+      opacity: 0; transform: translateY(10px); transition: opacity 0.4s, transform 0.4s;
+    }
+    .feat-card:hover .feat-book-btn { opacity: 1; transform: translateY(0); }
+
+    /* ── ABOUT ── */
+    #about { background: linear-gradient(135deg, var(--dark) 60%, #0f3248 100%); }
+    .about-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-text p { color: rgba(255,255,255,0.7); line-height: 1.9; font-size: 0.9rem; margin-bottom: 1.2rem; }
+    .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+    .stat-card { border: 1px solid rgba(201,168,76,0.3); padding: 1.5rem; text-align: center; transition: border-color 0.3s; }
+    .stat-card:hover { border-color: var(--gold); }
+    .stat-num { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; color: var(--gold); }
+    .stat-lbl { font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.6); margin-top: 0.3rem; }
+    .about-image-grid { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 220px 220px; gap: 1rem; }
+    .about-img { background-size: cover; background-position: center; overflow: hidden; position: relative; }
+    .about-img:first-child { grid-row: span 2; }
+    .about-img::after { content: ''; position: absolute; inset: 0; background: rgba(13,35,53,0.2); transition: background 0.4s; }
+    .about-img:hover::after { background: rgba(13,35,53,0); }
+
+    /* ── PLACES PAGE ── */
+    #places-page { padding-top: 80px; }
+    .places-hero {
+      height: 50vh; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden;
+    }
+    .places-hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; animation: kenburns 14s ease-in-out infinite alternate; }
+    .places-hero-overlay { position: absolute; inset: 0; background: rgba(13,35,53,0.65); }
+    .places-hero-content { position: relative; z-index: 1; text-align: center; }
+    .places-section { background: #0a1e2e; padding: 5rem 2rem; }
+    .gallery-filter { display: flex; justify-content: center; gap: 1rem; margin-bottom: 3rem; flex-wrap: wrap; }
+    .filter-btn { padding: 0.5rem 1.4rem; background: transparent; border: 1px solid rgba(255,255,255,0.2); color: rgba(255,255,255,0.6); font-family: 'Josefin Sans', sans-serif; font-size: 0.68rem; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: all 0.3s; }
+    .filter-btn.active, .filter-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── RECEPTION CARDS (Places + Book) ── */
+    .reception-grid {
+      max-width: 1400px; margin: 0 auto;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 2rem;
+    }
+    .rec-card {
+      border: 1px solid rgba(201,168,76,0.2); background: rgba(255,255,255,0.03);
+      overflow: hidden; transition: border-color 0.4s, transform 0.4s; position: relative;
+    }
+    .rec-card:hover { border-color: var(--gold); transform: translateY(-6px); }
+    .rec-img-wrap { position: relative; overflow: hidden; height: 240px; }
+    .rec-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s; display: block; }
+    .rec-card:hover .rec-img { transform: scale(1.07); }
+    .rec-price-badge {
+      position: absolute; top: 1rem; right: 1rem;
+      background: var(--gold); color: var(--dark);
+      font-family: 'Josefin Sans', sans-serif; font-size: 0.72rem;
+      font-weight: 600; letter-spacing: 1px; padding: 0.35rem 0.9rem;
+    }
+    .rec-cat-badge {
+      position: absolute; top: 1rem; left: 1rem;
+      background: rgba(13,35,53,0.85); color: var(--gold);
+      font-size: 0.6rem; letter-spacing: 3px; text-transform: uppercase;
+      padding: 0.3rem 0.75rem; border: 1px solid rgba(201,168,76,0.4);
+    }
+    .rec-body { padding: 1.8rem; }
+    .rec-name { font-family: 'Cormorant Garamond', serif; font-size: 1.5rem; font-weight: 300; margin-bottom: 0.4rem; }
+    .rec-subtitle { font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 1rem; }
+    .rec-desc { font-size: 0.8rem; color: rgba(255,255,255,0.65); line-height: 1.7; margin-bottom: 1.2rem; }
+    .rec-details { border-top: 1px solid rgba(201,168,76,0.15); padding-top: 1.2rem; margin-bottom: 1.4rem; }
+    .rec-detail-row { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: rgba(255,255,255,0.55); padding: 0.3rem 0; }
+    .rec-detail-row span:last-child { color: rgba(255,255,255,0.85); }
+    .rec-book-btn {
+      width: 100%; padding: 0.85rem; background: var(--gold); color: var(--dark);
+      font-family: 'Josefin Sans', sans-serif; font-size: 0.7rem; letter-spacing: 2px;
+      text-transform: uppercase; font-weight: 600; border: none; cursor: pointer;
+      transition: all 0.3s; display: block; text-align: center; text-decoration: none;
+    }
+    .rec-book-btn:hover { background: var(--seafoam); color: var(--white); }
+    .places-lightbox { position: fixed; inset: 0; background: rgba(13,35,53,0.96); z-index: 9000; display: none; align-items: center; justify-content: center; flex-direction: column; }
+    .places-lightbox.open { display: flex; }
+    .places-lightbox img { max-width: 90vw; max-height: 80vh; object-fit: contain; }
+    .lightbox-close { position: absolute; top: 2rem; right: 2rem; background: none; border: none; color: var(--gold); font-size: 2rem; cursor: pointer; }
+    .lightbox-nav { display: flex; gap: 2rem; margin-top: 1.5rem; }
+    .lightbox-nav button { background: transparent; border: 1px solid var(--gold); color: var(--gold); padding: 0.5rem 1.2rem; cursor: pointer; font-family: 'Josefin Sans', sans-serif; letter-spacing: 2px; font-size: 0.7rem; text-transform: uppercase; transition: all 0.3s; }
+    .lightbox-nav button:hover { background: var(--gold); color: var(--dark); }
+
+    /* ── PACKAGES PAGE ── */
+    #packages-page { padding-top: 80px; }
+    .packages-hero { height: 45vh; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .packages-hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; animation: kenburns 14s ease-in-out infinite alternate; }
+    .packages-hero-overlay { position: absolute; inset: 0; background: rgba(13,35,53,0.7); }
+    .packages-hero-content { position: relative; z-index: 1; text-align: center; }
+    .packages-section { background: linear-gradient(135deg, #0d2335 0%, #0a1e2e 100%); padding: 5rem 2rem; }
+    .packages-grid { max-width: 1400px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; }
+    .pkg-card { border: 1px solid rgba(201,168,76,0.25); padding: 2.5rem 2rem; position: relative; transition: border-color 0.3s, transform 0.3s; background: rgba(255,255,255,0.03); }
+    .pkg-card:hover { border-color: var(--gold); transform: translateY(-6px); }
+    .pkg-card.featured { border-color: var(--gold); background: rgba(201,168,76,0.07); }
+    .pkg-badge { position: absolute; top: -1px; right: 2rem; background: var(--gold); color: var(--dark); font-size: 0.58rem; letter-spacing: 2px; text-transform: uppercase; padding: 0.3rem 0.8rem; font-weight: 600; }
+    .pkg-tier { font-size: 0.62rem; letter-spacing: 4px; text-transform: uppercase; color: var(--gold); margin-bottom: 0.6rem; }
+    .pkg-name { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; margin-bottom: 0.5rem; }
+    .pkg-price { font-family: 'Cormorant Garamond', serif; font-size: 2.5rem; color: var(--gold); margin: 1rem 0; }
+    .pkg-price small { font-size: 0.9rem; color: rgba(255,255,255,0.5); font-family: 'Josefin Sans', sans-serif; }
+    .pkg-divider { width: 40px; height: 1px; background: rgba(201,168,76,0.3); margin: 1.2rem 0; }
+    .pkg-features { list-style: none; margin-bottom: 2rem; }
+    .pkg-features li { padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); color: rgba(255,255,255,0.7); font-size: 0.82rem; display: flex; gap: 0.8rem; align-items: flex-start; }
+    .pkg-features li::before { content: '✦'; color: var(--gold); font-size: 0.6rem; margin-top: 0.25rem; flex-shrink: 0; }
+    .pkg-img { width: 100%; height: 180px; object-fit: cover; margin-bottom: 1.5rem; display: block; }
+
+    /* ── BOOK PAGE ── */
+    #book-page { padding-top: 80px; }
+    .book-hero { height: 40vh; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .book-hero-bg { position: absolute; inset: 0; background-size: cover; background-position: center; animation: kenburns 14s ease-in-out infinite alternate; }
+    .book-hero-overlay { position: absolute; inset: 0; background: rgba(13,35,53,0.7); }
+    .book-hero-content { position: relative; z-index: 1; text-align: center; }
+    .book-section { background: linear-gradient(135deg, #071826 0%, #0d2335 100%); padding: 5rem 2rem; }
+    .book-inner { max-width: 1400px; margin: 0 auto; }
+    .book-receptions-title { font-family: 'Cormorant Garamond', serif; font-size: 2rem; font-weight: 300; text-align: center; margin-bottom: 0.5rem; }
+    .book-receptions-sub { text-align: center; font-size: 0.7rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); margin-bottom: 3rem; }
+    .booking-summary {
+      max-width: 900px; margin: 4rem auto 0; border: 1px solid rgba(201,168,76,0.3);
+      padding: 2.5rem; background: rgba(255,255,255,0.03);
+    }
+    .booking-summary h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; color: var(--gold); margin-bottom: 1.5rem; text-align: center; }
+    .booking-summary-list { margin-bottom: 1.5rem; }
+    .bs-item { display: flex; justify-content: space-between; align-items: center; padding: 0.8rem 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.82rem; }
+    .bs-item .bs-name { color: rgba(255,255,255,0.8); }
+    .bs-item .bs-price { color: var(--gold); font-family: 'Cormorant Garamond', serif; font-size: 1.1rem; }
+    .bs-item .bs-remove { background: none; border: 1px solid rgba(224,123,96,0.4); color: var(--coral); font-size: 0.6rem; letter-spacing: 1px; padding: 0.2rem 0.6rem; cursor: pointer; font-family: 'Josefin Sans', sans-serif; }
+    .bs-total { display: flex; justify-content: space-between; align-items: center; padding: 1rem 0; }
+    .bs-total .total-label { font-size: 0.65rem; letter-spacing: 3px; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+    .bs-total .total-amount { font-family: 'Cormorant Garamond', serif; font-size: 2rem; color: var(--gold); }
+    .bs-count { font-size: 0.7rem; color: rgba(255,255,255,0.4); text-align: center; margin-bottom: 1rem; }
+    .booking-form-wrap { max-width: 800px; margin: 3rem auto 0; border: 1px solid rgba(201,168,76,0.2); padding: 3.5rem; background: rgba(255,255,255,0.03); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.5rem; }
+    .form-group.full { grid-column: span 2; }
+    .form-group label { font-size: 0.62rem; letter-spacing: 3px; text-transform: uppercase; color: var(--gold); }
+    .form-group input, .form-group select, .form-group textarea { background: rgba(255,255,255,0.05); border: 1px solid rgba(201,168,76,0.2); color: var(--white); padding: 0.85rem 1rem; font-family: 'Josefin Sans', sans-serif; font-size: 0.85rem; outline: none; transition: border-color 0.3s; width: 100%; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); }
+    .form-group select option { background: var(--dark); }
+    .form-group textarea { min-height: 120px; resize: vertical; }
+    .form-submit-row { margin-top: 2rem; text-align: center; }
+    .submit-btn { background: var(--gold); color: var(--dark); border: none; padding: 1.1rem 3.5rem; font-family: 'Josefin Sans', sans-serif; font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; cursor: pointer; font-weight: 600; transition: all 0.3s; }
+    .submit-btn:hover { background: var(--seafoam); color: var(--white); }
+    .form-msg { margin-top: 1.5rem; text-align: center; font-size: 0.82rem; min-height: 1.5rem; }
+    .form-msg.success { color: #5ccea0; }
+    .form-msg.error { color: #e07b60; }
+
+    /* ── CONTACT PAGE ── */
+    #contact-page { padding-top: 80px; }
+    .contact-hero { height: 45vh; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+    .contact-hero-slide { position: absolute; inset: 0; background-size: cover; background-position: center; opacity: 0; transition: opacity 2s ease-in-out; animation: kenburns 15s ease-in-out infinite alternate; }
+    .contact-hero-slide.active { opacity: 1; }
+    .contact-hero-overlay { position: absolute; inset: 0; background: rgba(13,35,53,0.7); }
+    .contact-hero-content { position: relative; z-index: 1; text-align: center; }
+    .contact-section { background: #071826; padding: 5rem 2rem; position: relative; overflow: hidden; }
+    .contact-section::before { content: '"'; position: absolute; top: -2rem; left: 2rem; font-family: 'Cormorant Garamond', serif; font-size: 20rem; color: rgba(201,168,76,0.04); line-height: 1; pointer-events: none; }
+    .contact-inner { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+    .contact-info h2 { font-family: 'Cormorant Garamond', serif; font-size: 2.8rem; font-weight: 300; margin-bottom: 1.5rem; }
+    .contact-info p { color: rgba(255,255,255,0.6); line-height: 1.9; font-size: 0.88rem; margin-bottom: 2rem; }
+    .contact-detail-item { display: flex; align-items: flex-start; gap: 1.2rem; margin-bottom: 1.5rem; }
+    .contact-icon { width: 44px; height: 44px; border: 1px solid rgba(201,168,76,0.4); display: flex; align-items: center; justify-content: center; color: var(--gold); flex-shrink: 0; font-size: 1rem; }
+    .contact-detail-text { font-size: 0.82rem; color: rgba(255,255,255,0.6); line-height: 1.6; }
+    .contact-detail-text strong { color: var(--white); display: block; margin-bottom: 0.2rem; font-weight: 400; letter-spacing: 1px; }
+    .contact-form-wrap { border: 1px solid rgba(201,168,76,0.2); padding: 3rem; background: rgba(255,255,255,0.03); }
+    .contact-form-wrap input, .contact-form-wrap textarea { background: rgba(255,255,255,0.05); border: 1px solid rgba(201,168,76,0.2); color: var(--white); padding: 0.85rem 1rem; font-family: 'Josefin Sans', sans-serif; font-size: 0.85rem; outline: none; transition: border-color 0.3s; width: 100%; margin-bottom: 1.2rem; }
+    .contact-form-wrap input:focus, .contact-form-wrap textarea:focus { border-color: var(--gold); }
+    .contact-form-wrap textarea { min-height: 140px; resize: vertical; }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { background: #071826; position: relative; overflow: hidden; }
+    #testimonials::before { content: '"'; position: absolute; top: -2rem; left: 2rem; font-family: 'Cormorant Garamond', serif; font-size: 20rem; color: rgba(201,168,76,0.04); line-height: 1; pointer-events: none; }
+    #testimonials .section-title, #testimonials .section-label { text-align: center; display: block; }
+    #testimonials .section-line { margin: 1.2rem auto 3rem; }
+    .testi-slider { max-width: 800px; margin: 0 auto; position: relative; }
+    .testi-slide { display: none; text-align: center; animation: fadeIn 0.6s ease; }
+    .testi-slide.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+    .testi-quote { font-family: 'Cormorant Garamond', serif; font-size: clamp(1.2rem, 2.5vw, 1.6rem); font-style: italic; color: rgba(255,255,255,0.85); line-height: 1.7; margin-bottom: 2rem; }
+    .testi-author { color: var(--gold); font-size: 0.72rem; letter-spacing: 3px; text-transform: uppercase; }
+    .testi-date { color: rgba(255,255,255,0.4); font-size: 0.68rem; margin-top: 0.3rem; }
+    .testi-dots { display: flex; justify-content: center; gap: 0.6rem; margin-top: 2.5rem; }
+    .testi-dot { width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,0.2); cursor: pointer; transition: background 0.3s; border: none; }
+    .testi-dot.active { background: var(--gold); }
+
+    /* ── ADMIN ── */
+    #admin-section { background: #060f18; padding: 4rem 2rem; }
+    .admin-toggle { text-align: center; margin-bottom: 2rem; }
+    .admin-toggle button { background: transparent; border: 1px solid rgba(255,255,255,0.15); color: rgba(255,255,255,0.4); padding: 0.5rem 1.5rem; font-family: 'Josefin Sans', sans-serif; font-size: 0.62rem; letter-spacing: 2px; text-transform: uppercase; cursor: pointer; transition: all 0.3s; }
+    .admin-toggle button:hover { border-color: var(--gold); color: var(--gold); }
+    #admin-panel { display: none; max-width: 1200px; margin: 0 auto; }
+    #admin-panel h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; font-weight: 300; margin-bottom: 1.5rem; color: var(--gold); }
+    .bookings-table-wrap { overflow-x: auto; }
+    .bookings-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; }
+    .bookings-table th { background: rgba(201,168,76,0.15); color: var(--gold); padding: 0.8rem 1rem; text-align: left; letter-spacing: 2px; font-size: 0.62rem; text-transform: uppercase; border-bottom: 1px solid rgba(201,168,76,0.3); }
+    .bookings-table td { padding: 0.8rem 1rem; border-bottom: 1px solid rgba(255,255,255,0.06); color: rgba(255,255,255,0.75); }
+    .bookings-table tr:hover td { background: rgba(255,255,255,0.03); }
+    .status-badge { padding: 0.2rem 0.7rem; font-size: 0.6rem; letter-spacing: 1px; text-transform: uppercase; border-radius: 2px; }
+    .status-pending { background: rgba(224,123,96,0.2); color: var(--coral); border: 1px solid var(--coral); }
+    .status-confirmed { background: rgba(92,206,160,0.2); color: #5ccea0; border: 1px solid #5ccea0; }
+    .no-bookings { text-align: center; color: rgba(255,255,255,0.3); padding: 3rem; font-size: 0.85rem; }
+    .admin-pass-check { max-width: 360px; margin: 0 auto; text-align: center; }
+    .admin-pass-check input { width: 100%; background: rgba(255,255,255,0.05); border: 1px solid rgba(201,168,76,0.3); color: var(--white); padding: 0.8rem 1rem; font-family: 'Josefin Sans', sans-serif; font-size: 0.85rem; outline: none; margin-bottom: 1rem; }
+    .admin-pass-check button { background: var(--gold); color: var(--dark); border: none; padding: 0.8rem 2rem; font-family: 'Josefin Sans', sans-serif; letter-spacing: 2px; text-transform: uppercase; font-size: 0.68rem; cursor: pointer; }
+    .admin-error { color: var(--coral); font-size: 0.75rem; margin-top: 0.5rem; }
+
+    /* ── FOOTER ── */
+    footer { background: #030d14; padding: 4rem 2rem 2rem; text-align: center; }
+    .footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-style: italic; color: var(--gold); margin-bottom: 0.3rem; }
+    .footer-tagline { font-size: 0.65rem; letter-spacing: 4px; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 2.5rem; }
+    .footer-socials { display: flex; justify-content: center; gap: 1.5rem; margin-bottom: 2.5rem; }
+    .footer-socials a { width: 40px; height: 40px; border: 1px solid rgba(201,168,76,0.3); display: flex; align-items: center; justify-content: center; color: rgba(255,255,255,0.5); text-decoration: none; font-size: 0.9rem; transition: all 0.3s; }
+    .footer-socials a:hover { border-color: var(--gold); color: var(--gold); }
+    .footer-divider { width: 100%; height: 1px; background: rgba(255,255,255,0.06); margin: 1.5rem 0; }
+    .footer-bottom { font-size: 0.65rem; color: rgba(255,255,255,0.25); letter-spacing: 1px; }
+
+    /* ── TOAST ── */
+    .toast { position: fixed; bottom: 2rem; right: 2rem; background: var(--dark); border: 1px solid var(--gold); color: var(--white); padding: 1rem 1.8rem; font-size: 0.8rem; z-index: 9999; transform: translateX(120%); transition: transform 0.4s ease; }
+    .toast.show { transform: translateX(0); }
+
+    /* ── FLOATING CHAT BUTTON ── */
+    .chat-float {
+      position: fixed; bottom: 2rem; left: 2rem; z-index: 5000;
+    }
+    .chat-float-btn {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: var(--gold); border: none; cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 20px rgba(201,168,76,0.4);
+      transition: transform 0.3s, box-shadow 0.3s;
+      font-size: 1.5rem;
+    }
+    .chat-float-btn:hover { transform: scale(1.1); box-shadow: 0 6px 28px rgba(201,168,76,0.6); }
+    .chat-float-badge {
+      position: absolute; top: -4px; right: -4px;
+      background: var(--coral); color: white; border-radius: 50%;
+      width: 18px; height: 18px; display: flex; align-items: center; justify-content: center;
+      font-size: 0.6rem; font-weight: 600;
+    }
+    .chat-window {
+      position: absolute; bottom: 75px; left: 0;
+      width: 340px; background: #0d2335;
+      border: 1px solid rgba(201,168,76,0.3);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      display: none; flex-direction: column; overflow: hidden;
+    }
+    .chat-window.open { display: flex; }
+    .chat-header {
+      background: var(--gold); color: var(--dark);
+      padding: 1rem 1.2rem; display: flex; justify-content: space-between; align-items: center;
+    }
+    .chat-header-info { display: flex; align-items: center; gap: 0.7rem; }
+    .chat-avatar { width: 36px; height: 36px; border-radius: 50%; background: var(--dark); display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+    .chat-header-name { font-weight: 600; font-size: 0.85rem; letter-spacing: 1px; }
+    .chat-header-status { font-size: 0.65rem; opacity: 0.75; }
+    .chat-close-btn { background: none; border: none; color: var(--dark); font-size: 1.2rem; cursor: pointer; opacity: 0.7; }
+    .chat-close-btn:hover { opacity: 1; }
+    .chat-messages { flex: 1; height: 280px; overflow-y: auto; padding: 1rem; display: flex; flex-direction: column; gap: 0.8rem; }
+    .chat-messages::-webkit-scrollbar { width: 4px; }
+    .chat-messages::-webkit-scrollbar-thumb { background: rgba(201,168,76,0.3); border-radius: 2px; }
+    .chat-msg { max-width: 85%; padding: 0.7rem 1rem; font-size: 0.78rem; line-height: 1.5; border-radius: 2px; }
+    .chat-msg.bot { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.85); align-self: flex-start; border-left: 2px solid var(--gold); }
+    .chat-msg.user { background: var(--gold); color: var(--dark); align-self: flex-end; font-weight: 500; }
+    .chat-msg.typing { background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.4); font-style: italic; font-size: 0.72rem; align-self: flex-start; }
+    .chat-input-row { display: flex; border-top: 1px solid rgba(201,168,76,0.2); }
+    .chat-input { flex: 1; background: rgba(255,255,255,0.04); border: none; color: var(--white); padding: 0.8rem 1rem; font-family: 'Josefin Sans', sans-serif; font-size: 0.8rem; outline: none; }
+    .chat-input::placeholder { color: rgba(255,255,255,0.3); }
+    .chat-send-btn { background: var(--gold); color: var(--dark); border: none; padding: 0 1.2rem; cursor: pointer; font-size: 1rem; transition: background 0.2s; }
+    .chat-send-btn:hover { background: var(--seafoam); color: white; }
+    .chat-quick-replies { display: flex; flex-wrap: wrap; gap: 0.4rem; padding: 0.6rem 1rem; border-top: 1px solid rgba(201,168,76,0.1); }
+    .qr-btn { background: transparent; border: 1px solid rgba(201,168,76,0.3); color: rgba(255,255,255,0.65); font-family: 'Josefin Sans', sans-serif; font-size: 0.65rem; letter-spacing: 1px; padding: 0.3rem 0.7rem; cursor: pointer; transition: all 0.2s; }
+    .qr-btn:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── REVEAL ── */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; flex-direction: column; position: fixed; inset: 0; background: var(--dark); padding-top: 6rem; align-items: center; gap: 2rem; }
+      .nav-links.open { display: flex; }
+      .hamburger { display: flex; }
+      .about-inner, .contact-inner { grid-template-columns: 1fr; gap: 3rem; }
+      .about-image-grid { grid-template-rows: 180px 180px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .form-group.full { grid-column: span 1; }
+      .reception-grid { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
+      .features-cards { grid-template-columns: 1fr; }
+      .chat-window { width: 300px; }
+    }
+    @media (max-width: 580px) {
+      section { padding: 5rem 1.2rem; }
+      .packages-grid { grid-template-columns: 1fr; }
+      .booking-form-wrap { padding: 2rem 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══ NAVBAR ══ -->
+<nav id="navbar">
+  <a class="nav-logo" onclick="showPage('home')">
+    Amaya View By Jeramie G. Pepito
+    <span>Cagayan de Oro · Est. 2026</span>
+  </a>
+  <ul class="nav-links" id="navLinks">
+    <li><a onclick="showPage('home');closeNav()" data-page="home">Home</a></li>
+    <li><a onclick="showPage('places');closeNav()" data-page="places">Places</a></li>
+    <li><a onclick="showPage('packages');closeNav()" data-page="packages">Packages</a></li>
+    <li><a onclick="showPage('contact');closeNav()" data-page="contact">Contact</a></li>
+    <li><a onclick="showPage('book');closeNav()" class="nav-book-btn" data-page="book">Book Now</a></li>
+  </ul>
+  <div class="hamburger" id="hamburger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ══════════════════════════════
+     HOME PAGE
+══════════════════════════════ -->
+<div id="home-page" class="page active">
+  <div class="hero-wrap">
+    <div class="hero-slideshow" id="heroSlideshow">
+      <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1800&q=80')"></div>
+      <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=1800&q=80')"></div>
+      <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=1800&q=80')"></div>
+      <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=1800&q=80')"></div>
+      <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=1800&q=80')"></div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Cagayan de Oro · Est. 2026</p>
+      <h1 class="hero-title">Where Every <em>Love Story</em><br>Meets the Sea</h1>
+      <p class="hero-sub">Beachfront Wedding Receptions · Macajalar Bay</p>
+      <div style="display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;">
+        <button class="btn-primary btn-solid" onclick="showPage('book')">Book Your Date</button>
+        <button class="btn-primary" onclick="showPage('places')">Explore Venues</button>
+      </div>
+    </div>
+    <div class="scroll-indicator"><span>Scroll</span></div>
+  </div>
+
+  <!-- Features -->
+  <section id="features">
+    <span class="section-label" style="text-align:center;display:block;">Our Reception Spaces</span>
+    <h2 class="section-title reveal" style="text-align:center;">Featured Reception Venues</h2>
+    <div class="section-line"></div>
+    <p class="features-intro reveal">Discover our most beloved beachfront reception spaces, each crafted to turn your wedding day into an unforgettable coastal celebration along the shores of Macajalar Bay.</p>
+    <div class="features-cards">
+      <div class="feat-card reveal">
+        <img class="feat-img" src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=900&q=85" alt="Grand Beachfront Ballroom"/>
+        <div class="feat-overlay">
+          <span class="feat-tag">Reception · Up to 300 pax</span>
+          <div class="feat-name">Grand Beachfront Ballroom</div>
+          <p class="feat-desc">Our largest reception hall with panoramic ocean views, chandeliers, and open-air terraces overlooking Macajalar Bay. Perfect for large, grand celebrations.</p>
+          <button class="feat-book-btn" onclick="showPage('book')">Book This Venue</button>
+        </div>
+      </div>
+      <div class="feat-card reveal">
+        <img class="feat-img" src="https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=900&q=85" alt="Coral Garden Pavilion"/>
+        <div class="feat-overlay">
+          <span class="feat-tag">Ceremony · Up to 150 pax</span>
+          <div class="feat-name">Coral Garden Pavilion</div>
+          <p class="feat-desc">An open-air pavilion adorned with tropical blooms and fairy lights. The soft sea breeze and golden sunset backdrop make every ceremony magical.</p>
+          <button class="feat-book-btn" onclick="showPage('book')">Book This Venue</button>
+        </div>
+      </div>
+      <div class="feat-card reveal">
+        <img class="feat-img" src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=900&q=85" alt="Shoreline Dining Terrace"/>
+        <div class="feat-overlay">
+          <span class="feat-tag">Dining · Up to 80 pax</span>
+          <div class="feat-name">Shoreline Dining Terrace</div>
+          <p class="feat-desc">An intimate candlelit terrace perched right at the water's edge. Ideal for smaller, intimate receptions with personalized gourmet menus and the sound of waves.</p>
+          <button class="feat-book-btn" onclick="showPage('book')">Book This Venue</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="about-inner">
+      <div class="about-text">
+        <span class="section-label">Our Story</span>
+        <h2 class="section-title reveal">A Dream Born<br>by the Bay</h2>
+        <div class="section-line" style="margin-left:0;"></div>
+        <p class="reveal">Amaya View was founded with one vision: to give every couple in Cagayan de Oro the wedding reception they've always dreamed of — set against the breathtaking backdrop of Macajalar Bay.</p>
+        <p class="reveal">From intimate beachside celebrations to grand fairy-tale receptions, our dedicated team crafts every detail with love, precision, and deep care for your most important day.</p>
+        <div class="about-stats reveal">
+          <div class="stat-card"><div class="stat-num">200+</div><div class="stat-lbl">Weddings Hosted</div></div>
+          <div class="stat-card"><div class="stat-num">8</div><div class="stat-lbl">Unique Venues</div></div>
+          <div class="stat-card"><div class="stat-num">98%</div><div class="stat-lbl">Couple Satisfaction</div></div>
+          <div class="stat-card"><div class="stat-num">6yr</div><div class="stat-lbl">Est. Experience</div></div>
+        </div>
+      </div>
+      <div class="about-image-grid reveal">
+        <div class="about-img" style="background-image:url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800&q=80')"></div>
+        <div class="about-img" style="background-image:url('https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=600&q=80')"></div>
+        <div class="about-img" style="background-image:url('https://images.unsplash.com/photo-1491115488517-cf4a28562f18?w=600&q=80')"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section id="testimonials">
+    <span class="section-label">Love Stories</span>
+    <h2 class="section-title reveal">What Couples Say</h2>
+    <div class="section-line"></div>
+    <div class="testi-slider">
+      <div class="testi-slide active"><p class="testi-quote">"Amaya View gave us the most magical day of our lives. The ocean breeze, the golden sunset, and the exceptional team made everything absolutely perfect."</p><p class="testi-author">Maria & Jose Santos</p><p class="testi-date">March 14, 2024 · Coral Package</p></div>
+      <div class="testi-slide"><p class="testi-quote">"From the moment we visited until the last dance, everything was flawless. The beachfront ceremony under the stars was beyond our wildest dreams."</p><p class="testi-author">Angelica & Ramon Dela Cruz</p><p class="testi-date">December 28, 2025 · Amaya Elite Package</p></div>
+      <div class="testi-slide"><p class="testi-quote">"Affordable, breathtaking, and incredibly organized. The Pearl Package was perfect for our intimate beachside celebration. The staff were so warm and attentive."</p><p class="testi-author">Christine & Mark Reyes</p><p class="testi-date">February 10, 2025 · Pearl Package</p></div>
+      <div class="testi-slide"><p class="testi-quote">"We flew all the way from Manila for this venue and it was worth every peso. The view of Macajalar Bay during our reception was simply indescribable. Pure paradise."</p><p class="testi-author">Sofia & Daniel Mercado</p><p class="testi-date">January 6, 2026 · Coral Package</p></div>
+    </div>
+    <div class="testi-dots" id="homeTesti"></div>
+  </section>
+
+  <!-- Admin -->
+  <section id="admin-section">
+    <div class="admin-toggle"><button onclick="toggleAdmin()">⚙ Admin Panel</button></div>
+    <div id="admin-panel">
+      <div id="adminLogin">
+        <div class="admin-pass-check">
+          <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;color:var(--gold);margin-bottom:1.5rem;">Admin Access</h3>
+          <input type="password" id="adminPass" placeholder="Enter admin password" onkeydown="if(event.key==='Enter')checkAdminPass()"/>
+          <button onclick="checkAdminPass()">Unlock Dashboard</button>
+          <p class="admin-error" id="adminErr"></p>
+        </div>
+      </div>
+      <div id="adminDashboard" style="display:none;">
+        <h3>📊 Bookings Dashboard</h3>
+        <div class="bookings-table-wrap">
+          <table class="bookings-table">
+            <thead><tr><th>#</th><th>Bride</th><th>Groom</th><th>Date</th><th>Package</th><th>Venue</th><th>Guests</th><th>Contact</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="bookingsBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">Amaya View</div>
+    <div class="footer-tagline">Beach Wedding Receptions · Cagayan de Oro</div>
+    <div class="footer-socials">
+      <a href="#" title="Facebook">f</a><a href="#" title="Instagram">ig</a><a href="#" title="TikTok">tt</a><a href="#" title="YouTube">yt</a>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">© 2026 Amaya View Resort By Jeramie Pepito · Cagayan de Oro City · All Rights Reserved</div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════
+     PLACES PAGE
+══════════════════════════════ -->
+<div id="places-page" class="page">
+  <div class="places-hero">
+    <div class="places-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=1800&q=80')"></div>
+    <div class="places-hero-overlay"></div>
+    <div class="places-hero-content">
+      <span class="section-label">Our Venues & Views</span>
+      <h1 class="hero-title" style="font-size:clamp(2.5rem,6vw,4.5rem);">Breathtaking <em>Places</em></h1>
+      <p style="font-size:0.8rem;letter-spacing:3px;color:rgba(255,255,255,0.65);text-transform:uppercase;">Click any venue to explore · Book directly from each card</p>
+    </div>
+  </div>
+
+  <div class="places-section">
+    <div style="max-width:1400px;margin:0 auto;">
+      <div class="gallery-filter" id="placesFilter">
+        <button class="filter-btn active" data-filter="all" onclick="filterPlaces('all',this)">All</button>
+        <button class="filter-btn" data-filter="beach" onclick="filterPlaces('beach',this)">Beach</button>
+        <button class="filter-btn" data-filter="reception" onclick="filterPlaces('reception',this)">Reception</button>
+        <button class="filter-btn" data-filter="ceremony" onclick="filterPlaces('ceremony',this)">Ceremony</button>
+        <button class="filter-btn" data-filter="dining" onclick="filterPlaces('dining',this)">Dining</button>
+        <button class="filter-btn" data-filter="garden" onclick="filterPlaces('garden',this)">Garden</button>
+      </div>
+      <div class="reception-grid" id="placesGrid"></div>
+    </div>
+  </div>
+
+  <div class="places-lightbox" id="placesLightbox">
+    <button class="lightbox-close" onclick="closePlacesLightbox()">✕</button>
+    <img id="placesLightboxImg" src="" alt="Venue Photo"/>
+    <div class="lightbox-nav">
+      <button onclick="placesLbPrev()">← Prev</button>
+      <button onclick="placesLbNext()">Next →</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">Amaya View</div>
+    <div class="footer-tagline">Beach Wedding Receptions · Cagayan de Oro</div>
+    <div class="footer-socials"><a href="#">f</a><a href="#">ig</a><a href="#">tt</a><a href="#">yt</a></div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">© 2026 Amaya View Resort By Jeramie Pepito · All Rights Reserved</div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════
+     PACKAGES PAGE
+══════════════════════════════ -->
+<div id="packages-page" class="page">
+  <div class="packages-hero">
+    <div class="packages-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=1800&q=80')"></div>
+    <div class="packages-hero-overlay"></div>
+    <div class="packages-hero-content">
+      <span class="section-label">Reception Packages</span>
+      <h1 class="hero-title" style="font-size:clamp(2.5rem,6vw,4.5rem);">Choose Your <em>Dream Package</em></h1>
+      <p style="font-size:0.8rem;letter-spacing:3px;color:rgba(255,255,255,0.65);text-transform:uppercase;">8 Curated Packages · From Intimate to Grand</p>
+    </div>
+  </div>
+
+  <div class="packages-section">
+    <div class="packages-grid" id="packagesGrid"></div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">Amaya View</div>
+    <div class="footer-tagline">Beach Wedding Receptions · Cagayan de Oro</div>
+    <div class="footer-socials"><a href="#">f</a><a href="#">ig</a><a href="#">tt</a><a href="#">yt</a></div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">© 2026 Amaya View Resort By Jeramie Pepito · All Rights Reserved</div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════
+     BOOK NOW PAGE
+══════════════════════════════ -->
+<div id="book-page" class="page">
+  <div class="book-hero">
+    <div class="book-hero-bg" style="background-image:url('https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=1800&q=80')"></div>
+    <div class="book-hero-overlay"></div>
+    <div class="book-hero-content">
+      <span class="section-label">Reservation</span>
+      <h1 class="hero-title" style="font-size:clamp(2rem,5vw,3.8rem);">Book Your <em>Dream Day</em></h1>
+    </div>
+  </div>
+
+  <div class="book-section">
+    <div class="book-inner">
+      <h2 class="book-receptions-title">Select Your Reception Venue</h2>
+      <p class="book-receptions-sub">Add one or more venues to your booking</p>
+
+      <!-- Cart summary -->
+      <div class="booking-summary" id="bookingSummary" style="display:none;">
+        <h3>🛒 Your Selection</h3>
+        <p class="bs-count" id="bsCount"></p>
+        <div class="booking-summary-list" id="bsList"></div>
+        <div class="bs-total">
+          <span class="total-label">Estimated Total</span>
+          <span class="total-amount" id="bsTotal">₱0</span>
+        </div>
+        <p style="font-size:0.68rem;color:rgba(255,255,255,0.3);text-align:center;margin-top:0.5rem;">*Final pricing confirmed upon consultation</p>
+      </div>
+
+      <!-- Reception grid in book page -->
+      <div class="reception-grid" id="bookReceptionGrid" style="margin-top:3rem;"></div>
+
+      <!-- Booking Form -->
+      <div class="booking-form-wrap" style="margin-top:4rem;">
+        <span class="section-label" style="display:block;text-align:center;">Complete Your Reservation</span>
+        <h2 class="section-title" style="text-align:center;font-size:2rem;">Your Details</h2>
+        <div class="section-line"></div>
+        <div class="form-grid">
+          <div class="form-group"><label>Bride's Full Name *</label><input type="text" id="bBride" placeholder="Full name"/></div>
+          <div class="form-group"><label>Groom's Full Name *</label><input type="text" id="bGroom" placeholder="Full name"/></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" id="bPhone" placeholder="+63 9XX XXX XXXX"/></div>
+          <div class="form-group"><label>Email Address *</label><input type="email" id="bEmail" placeholder="your@email.com"/></div>
+          <div class="form-group"><label>Event Date *</label><input type="date" id="bDate"/></div>
+          <div class="form-group"><label>Number of Guests</label>
+            <select id="bGuests">
+              <option value="">Select range</option>
+              <option>1–50</option><option>51–100</option><option>101–150</option><option>151–200</option><option>201–300</option><option>300+</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Preferred Package *</label>
+            <select id="bPackage">
+              <option value="">Choose a package</option>
+              <option>Pearl — ₱85,000</option>
+              <option>Coral — ₱155,000</option>
+              <option>Amaya Elite — ₱280,000</option>
+              <option>Azure — ₱110,000</option>
+              <option>Sunset Gold — ₱195,000</option>
+              <option>Moonlight — ₱230,000</option>
+              <option>Tropical Luxe — ₱320,000</option>
+              <option>Intimate Cove — ₱65,000</option>
+            </select>
+          </div>
+          <div class="form-group"><label>Preferred Venue</label>
+            <select id="bVenue">
+              <option value="">Choose a venue</option>
+              <option>Grand Beachfront Ballroom</option>
+              <option>Coral Garden Pavilion</option>
+              <option>Shoreline Dining Terrace</option>
+              <option>Palm Grove Garden</option>
+              <option>Sunrise Cove</option>
+              <option>Sunset Cliffside Deck</option>
+              <option>Crystal Bay Ceremony Hall</option>
+              <option>Amaya Grand Pavilion</option>
+            </select>
+          </div>
+          <div class="form-group full"><label>Special Requests / Notes</label><textarea id="bNotes" placeholder="Dietary requirements, theme preferences, accessibility needs…"></textarea></div>
+        </div>
+        <div class="form-submit-row">
+          <button class="submit-btn" onclick="submitBooking()">Submit Booking Request</button>
+        </div>
+        <p class="form-msg" id="bookMsg"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">Amaya View</div>
+    <div class="footer-tagline">Beach Wedding Receptions · Cagayan de Oro</div>
+    <div class="footer-socials"><a href="#">f</a><a href="#">ig</a><a href="#">tt</a><a href="#">yt</a></div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">© 2026 Amaya View Resort By Jeramie Pepito · All Rights Reserved</div>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════
+     CONTACT PAGE
+══════════════════════════════ -->
+<div id="contact-page" class="page">
+  <div class="contact-hero">
+    <div class="contact-hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=1800&q=80')"></div>
+    <div class="contact-hero-slide" style="background-image:url('https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=1800&q=80')"></div>
+    <div class="contact-hero-slide" style="background-image:url('https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=1800&q=80')"></div>
+    <div class="contact-hero-overlay"></div>
+    <div class="contact-hero-content">
+      <span class="section-label">Reach Out</span>
+      <h1 class="hero-title" style="font-size:clamp(2.5rem,6vw,4.5rem);">Let's Plan Your <em>Day</em></h1>
+    </div>
+  </div>
+
+  <div class="contact-section">
+    <div class="contact-inner">
+      <div class="contact-info">
+        <span class="section-label">Get in Touch</span>
+        <h2>We'd Love to<br>Hear From You</h2>
+        <p>Have questions about our packages, venues, or availability? Our team is here to help you plan the most beautiful day of your lives. Reach out and we'll respond within 24 hours.</p>
+        <div class="contact-detail-item">
+          <div class="contact-icon">📍</div>
+          <div class="contact-detail-text"><strong>Location</strong>Amaya View Resort, Macajalar Bay<br>Cagayan de Oro City, Misamis Oriental</div>
+        </div>
+        <div class="contact-detail-item">
+          <div class="contact-icon">📞</div>
+          <div class="contact-detail-text"><strong>Phone / Viber</strong>+63 917 9785622<br>+63 932 7640454</div>
+        </div>
+        <div class="contact-detail-item">
+          <div class="contact-icon">✉</div>
+          <div class="contact-detail-text"><strong>Email</strong>hello@amayaview.com<br>bookings@amayaview.com</div>
+        </div>
+        <div class="contact-detail-item">
+          <div class="contact-icon">🕐</div>
+          <div class="contact-detail-text"><strong>Office Hours</strong>Monday – Saturday: 8AM – 6PM<br>Sunday: By Appointment</div>
+        </div>
+      </div>
+      <div class="contact-form-wrap">
+        <span class="section-label" style="display:block;margin-bottom:1rem;">Send a Message</span>
+        <input type="text" id="cName" placeholder="Your full name"/>
+        <input type="email" id="cEmail" placeholder="Your email address"/>
+        <textarea id="cMessage" placeholder="Your message or inquiry…"></textarea>
+        <button class="submit-btn" onclick="sendContactMessage()" style="width:100%;">Send Message</button>
+        <p class="form-msg" id="contactMsg"></p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-logo">Amaya View</div>
+    <div class="footer-tagline">Beach Wedding Receptions · Cagayan de Oro</div>
+    <div class="footer-socials"><a href="#">f</a><a href="#">ig</a><a href="#">tt</a><a href="#">yt</a></div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">© 2026 Amaya View Resort By Jeramie Pepito · All Rights Reserved</div>
+  </footer>
+</div>
+
+<!-- ══ FLOATING CHAT ══ -->
+<div class="chat-float" id="chatFloat">
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-header">
+      <div class="chat-header-info">
+        <div class="chat-avatar">🌊</div>
+        <div>
+          <div class="chat-header-name">Amaya Concierge</div>
+          <div class="chat-header-status">● Online · Replies instantly</div>
+        </div>
+      </div>
+      <button class="chat-close-btn" onclick="toggleChat()">✕</button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <div class="chat-quick-replies" id="quickReplies">
+      <button class="qr-btn" onclick="sendQuick('What packages do you offer?')">Packages</button>
+      <button class="qr-btn" onclick="sendQuick('What are your prices?')">Pricing</button>
+      <button class="qr-btn" onclick="sendQuick('How do I book?')">How to Book</button>
+      <button class="qr-btn" onclick="sendQuick('What venues are available?')">Venues</button>
+    </div>
+    <div class="chat-input-row">
+      <input class="chat-input" id="chatInput" placeholder="Type your message…" onkeydown="if(event.key==='Enter')sendChatMsg()"/>
+      <button class="chat-send-btn" onclick="sendChatMsg()">➤</button>
+    </div>
+  </div>
+  <button class="chat-float-btn" onclick="toggleChat()" title="Chat with us">
+    💬
+    <span class="chat-float-badge" id="chatBadge">1</span>
+  </button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="database.js"></script>
+<script>
+/* ══════════════════════════════════════════════
+   DATA: RECEPTION VENUES (20 total)
+══════════════════════════════════════════════ */
+const RECEPTIONS = [
+  {id:1, name:'Grand Beachfront Ballroom', cat:'reception', subtitle:'Capacity: Up to 300 Guests', price:38000, priceLabel:'₱38,000/night', img:'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800&q=80', desc:'Our crown jewel reception hall with full panoramic ocean views, crystal chandeliers, and open-air terraces. The ultimate setting for grand celebrations overlooking Macajalar Bay.', capacity:'Up to 300', size:'1,200 sqm', style:'Grand Ballroom', avail:'Year-round'},
+  {id:2, name:'Coral Garden Pavilion', cat:'ceremony', subtitle:'Capacity: Up to 150 Guests', price:22000, priceLabel:'₱22,000/night', img:'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=800&q=80', desc:'Open-air tropical pavilion draped with fairy lights and lush coral blooms. The sound of the sea and golden hour light create a ceremony you\'ll never forget.', capacity:'Up to 150', size:'600 sqm', style:'Open Pavilion', avail:'Year-round'},
+  {id:3, name:'Shoreline Dining Terrace', cat:'dining', subtitle:'Capacity: Up to 80 Guests', price:18000, priceLabel:'₱18,000/night', img:'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=800&q=80', desc:'Candlelit tables perched right at the water\'s edge. An intimate terrace experience with the soothing rhythm of waves beneath your feet and stars above.', capacity:'Up to 80', size:'350 sqm', style:'Al Fresco Dining', avail:'Oct–May'},
+  {id:4, name:'Palm Grove Garden', cat:'garden', subtitle:'Capacity: Up to 200 Guests', price:25000, priceLabel:'₱25,000/night', img:'https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=800&q=80', desc:'A lush tropical garden canopied by towering palms with soft garden lighting. Perfect for bohemian and nature-inspired weddings with a magical, fairytale atmosphere.', capacity:'Up to 200', size:'800 sqm', style:'Garden Estate', avail:'Year-round'},
+  {id:5, name:'Sunrise Cove', cat:'beach', subtitle:'Capacity: Up to 60 Guests', price:15000, priceLabel:'₱15,000/night', img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=800&q=80', desc:'A secluded private cove accessible only to resort guests. White sand, crystal waters, and an unobstructed sunrise view — nature\'s own cathedral for intimate ceremonies.', capacity:'Up to 60', size:'Private cove', style:'Private Beach', avail:'Mar–Nov'},
+  {id:6, name:'Sunset Cliffside Deck', cat:'reception', subtitle:'Capacity: Up to 100 Guests', price:28000, priceLabel:'₱28,000/night', img:'https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=800&q=80', desc:'A dramatic elevated deck jutting over the cliffside with breathtaking west-facing sunset views. Watch the sky ignite in gold and crimson as you celebrate your union.', capacity:'Up to 100', size:'420 sqm', style:'Cliffside Terrace', avail:'Year-round'},
+  {id:7, name:'Crystal Bay Ceremony Hall', cat:'ceremony', subtitle:'Capacity: Up to 250 Guests', price:32000, priceLabel:'₱32,000/night', img:'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800&q=80', desc:'An elegant indoor hall with floor-to-ceiling glass walls overlooking the bay. Climate-controlled luxury with stunning views — ideal for any weather condition.', capacity:'Up to 250', size:'950 sqm', style:'Glass Hall', avail:'Year-round'},
+  {id:8, name:'Amaya Grand Pavilion', cat:'reception', subtitle:'Capacity: Up to 500 Guests', price:55000, priceLabel:'₱55,000/night', img:'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=800&q=80', desc:'Our premier event space spanning two levels with a grand staircase, cascading floral installations, and the bay as its eternal backdrop. For unforgettable, legacy-defining celebrations.', capacity:'Up to 500', size:'2,100 sqm', style:'Grand Estate', avail:'Year-round'},
+  {id:9, name:'Moonlit Beach Altar', cat:'beach', subtitle:'Capacity: Up to 80 Guests', price:16000, priceLabel:'₱16,000/night', img:'https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=800&q=80', desc:'A specially lit beachfront altar framed by driftwood arches and tropical flowers. Designed for magical evening ceremonies where the moon and stars become part of your backdrop.', capacity:'Up to 80', size:'Beach strip', style:'Open Beach', avail:'Year-round'},
+  {id:10, name:'Tropic Bloom Orangery', cat:'garden', subtitle:'Capacity: Up to 120 Guests', price:20000, priceLabel:'₱20,000/night', img:'https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=800&q=80', desc:'A lush enclosed garden orangery overflowing with tropical flowers and hanging vines. The scent of blooms and filtered golden light create a romantic, botanical wonderland.', capacity:'Up to 120', size:'500 sqm', style:'Garden Conservatory', avail:'Year-round'},
+  {id:11, name:'Sea Breeze Terrace Lounge', cat:'dining', subtitle:'Capacity: Up to 60 Guests', price:14000, priceLabel:'₱14,000/night', img:'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=800&q=80', desc:'A chic rooftop lounge concept with floor cushions, lanterns, and panoramic bay views. Perfect for cocktail receptions or post-ceremony pre-dinner cocktail hours.', capacity:'Up to 60', size:'280 sqm', style:'Rooftop Lounge', avail:'Year-round'},
+  {id:12, name:'Bayview Ceremony Arch', cat:'ceremony', subtitle:'Capacity: Up to 100 Guests', price:19000, priceLabel:'₱19,000/night', img:'https://images.unsplash.com/photo-1505118380757-91f5f5632de0?w=800&q=80', desc:'A stunning permanent ceremony arch facing the bay, adorned with seasonal flowers and draped fabrics. An iconic photo backdrop that frames your vows with the sea as a witness.', capacity:'Up to 100', size:'Open beachfront', style:'Ceremony Arch', avail:'Year-round'},
+  {id:13, name:'Azure Rooftop Ballroom', cat:'reception', subtitle:'Capacity: Up to 180 Guests', price:35000, priceLabel:'₱35,000/night', img:'https://images.unsplash.com/photo-1491115488517-cf4a28562f18?w=800&q=80', desc:'A sophisticated rooftop ballroom with a retractable roof, giving couples the flexibility to enjoy starlit open skies or a sheltered indoor space as weather demands.', capacity:'Up to 180', size:'780 sqm', style:'Rooftop Ballroom', avail:'Year-round'},
+  {id:14, name:'Driftwood Beach Bar & Deck', cat:'beach', subtitle:'Capacity: Up to 50 Guests', price:12000, priceLabel:'₱12,000/night', img:'https://images.unsplash.com/photo-1565299585323-38d6b0865b47?w=800&q=80', desc:'A beachside bar and deck crafted from natural driftwood and bamboo. Relaxed, barefoot-luxury vibes for casual receptions where guests dine with sand between their toes.', capacity:'Up to 50', size:'180 sqm deck', style:'Beach Bar', avail:'Year-round'},
+  {id:15, name:'Flamingo Courtyard', cat:'garden', subtitle:'Capacity: Up to 160 Guests', price:22000, priceLabel:'₱22,000/night', img:'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=800&q=80', desc:'A stunning walled courtyard garden with a central fountain, cascading bougainvillea, and string lights overhead. A sophisticated Mediterranean-inspired setting for elegant receptions.', capacity:'Up to 160', size:'640 sqm', style:'Walled Courtyard', avail:'Year-round'},
+  {id:16, name:'Manta Ray Dive Bar Lounge', cat:'dining', subtitle:'Capacity: Up to 45 Guests', price:11000, priceLabel:'₱11,000/night', img:'https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=800&q=80', desc:'A nautical-themed dining lounge inspired by the marine life of Macajalar Bay. Perfect for couples who love the ocean, with sea glass décor and an aquatic color palette.', capacity:'Up to 45', size:'200 sqm', style:'Themed Lounge', avail:'Year-round'},
+  {id:17, name:'Pearl Cove Amphitheatre', cat:'ceremony', subtitle:'Capacity: Up to 300 Guests', price:40000, priceLabel:'₱40,000/night', img:'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=800&q=80', desc:'A naturally formed open amphitheatre by the bay with tiered seating carved into the landscape. A dramatic and theatrical setting for couples who want their ceremony to feel epic.', capacity:'Up to 300', size:'Natural amphitheatre', style:'Open Air Theatre', avail:'Mar–Nov'},
+  {id:18, name:'Hibiscus Villa Reception Garden', cat:'garden', subtitle:'Capacity: Up to 100 Guests', price:17000, priceLabel:'₱17,000/night', img:'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=800&q=80', desc:'An exclusive villa garden surrounded by vibrant hibiscus hedges and manicured lawns. Intimate and private, it feels like a secret garden tucked away from the world.', capacity:'Up to 100', size:'420 sqm', style:'Villa Garden', avail:'Year-round'},
+  {id:19, name:'Seagrass Floating Deck', cat:'beach', subtitle:'Capacity: Up to 40 Guests', price:13000, priceLabel:'₱13,000/night', img:'https://images.unsplash.com/photo-1424847651672-bf20a4b0982b?w=800&q=80', desc:'A unique floating deck platform anchored just offshore in the calm shallows. Dine and celebrate literally surrounded by the sea — an experience unlike any other in CDO.', capacity:'Up to 40', size:'Floating 150 sqm', style:'Over-water Deck', avail:'Apr–Oct'},
+  {id:20, name:'Coral Reef Dive Pavilion', cat:'reception', subtitle:'Capacity: Up to 120 Guests', price:26000, priceLabel:'₱26,000/night', img:'https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=800&q=80', desc:'A sleek, modern pavilion with an infinity edge pool at its heart, surrounded by tropical landscaping. The blend of contemporary architecture and natural beauty makes every photo spectacular.', capacity:'Up to 120', size:'540 sqm', style:'Pool Pavilion', avail:'Year-round'},
+];
+
+/* ══════════════════════════════════════════════
+   DATA: PACKAGES (8 total)
+══════════════════════════════════════════════ */
+const PACKAGES = [
+  {tier:'Tier I', name:'Intimate Cove', price:'₱65,000', raw:65000, badge:'', featured:false, img:'https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=600&q=80', features:['Up to 30 guests','3-hour beach cove access','Simple floral styling','Welcome drinks & canapés','Basic sound system','1 event coordinator','Couple photography (2hrs)']},
+  {tier:'Tier II', name:'Pearl', price:'₱85,000', raw:85000, badge:'', featured:false, img:'https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=600&q=80', features:['Up to 50 guests','4-hour beach venue rental','Basic floral centerpieces','Welcome drinks for all guests','Photo backdrop setup','1 event coordinator','Basic sound system']},
+  {tier:'Tier III', name:'Azure', price:'₱110,000', raw:110000, badge:'', featured:false, img:'https://images.unsplash.com/photo-1465495976277-4387d4b0b4c6?w=600&q=80', features:['Up to 80 guests','6-hour venue access','Upgraded floral arrangements','Welcome cocktails & dinner buffet','Fairy light canopy setup','Dedicated photo & video team (4hrs)','2 event coordinators','Complimentary wedding cake (1-tier)']},
+  {tier:'Tier IV', name:'Coral', price:'₱155,000', raw:155000, badge:'Most Popular', featured:true, img:'https://images.unsplash.com/photo-1469371670807-013ccf25f16a?w=600&q=80', features:['Up to 120 guests','8-hour full venue access','Luxury floral arrangements','3-course dinner reception','Beachfront ceremony setup','Professional sound & lighting','Dedicated events team (3 staff)','Wedding cake (2-tier)','Overnight honeymoon suite']},
+  {tier:'Tier V', name:'Sunset Gold', price:'₱195,000', raw:195000, badge:'', featured:false, img:'https://images.unsplash.com/photo-1583939003579-730e3918a45a?w=600&q=80', features:['Up to 160 guests','10-hour exclusive venue access','Premium floral & draping design','4-course dinner reception','Live acoustic band (3hrs)','Full photo & video team (all day)','Fireworks finale (5 min)','3 event coordinators','Overnight honeymoon villa','Personalized wedding stationery']},
+  {tier:'Tier VI', name:'Moonlight', price:'₱230,000', raw:230000, badge:'New', featured:false, img:'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80', features:['Up to 200 guests','12-hour full resort access','Grand floral & chandelier design','5-course gourmet dinner','Live band + DJ entertainment','Cinematic videography team','Drone photography included','Fireworks display (10 min)','2-night bridal villa stay','Custom flower wall backdrop','Personalized wedding favors for all']},
+  {tier:'Tier VII', name:'Amaya Elite', price:'₱280,000', raw:280000, badge:'Premium', featured:false, img:'https://images.unsplash.com/photo-1478146896981-b80fe463b330?w=600&q=80', features:['Up to 300 guests','Full-day exclusive resort access','Grand floral & décor design','5-course gourmet dinner','Live band + DJ entertainment','Cinematic videography team','Professional photography (full day)','Fireworks finale display','3-night resort stay (bridal suite)','Personalized wedding favors']},
+  {tier:'Tier VIII', name:'Tropical Luxe', price:'₱320,000', raw:320000, badge:'Ultimate', featured:false, img:'https://images.unsplash.com/photo-1591604466107-ec97de577aff?w=600&q=80', features:['Up to 500 guests','2-day full resort buyout','Ultra-luxury floral design team','7-course fine dining experience','International live band + DJ','4K cinematic film production','Aerial drone coverage (all day)','Grand fireworks display (20 min)','5-night resort retreat for couple + family (10 pax)','Custom wedding website','Personalized luxury favors','Dedicated personal wedding planner']},
+];
+
+/* ══════════════════════════════════════════════
+   CART
+══════════════════════════════════════════════ */
+let cart = [];
+
+function addToCart(recId) {
+  const rec = RECEPTIONS.find(r => r.id === recId);
+  if (!rec) return;
+  if (cart.find(c => c.id === recId)) { showToast('Already added to your booking!'); return; }
+  cart.push(rec);
+  updateCart();
+  showToast(`✦ ${rec.name} added to your booking!`);
+}
+
+function removeFromCart(recId) {
+  cart = cart.filter(c => c.id !== recId);
+  updateCart();
+}
+
+function updateCart() {
+  const summary = document.getElementById('bookingSummary');
+  const list = document.getElementById('bsList');
+  const total = document.getElementById('bsTotal');
+  const count = document.getElementById('bsCount');
+  if (!cart.length) { summary.style.display = 'none'; return; }
+  summary.style.display = 'block';
+  count.textContent = `${cart.length} venue${cart.length > 1 ? 's' : ''} selected`;
+  list.innerHTML = cart.map(c => `
+    <div class="bs-item">
+      <span class="bs-name">${c.name}</span>
+      <span style="display:flex;align-items:center;gap:1rem;">
+        <span class="bs-price">${c.priceLabel}</span>
+        <button class="bs-remove" onclick="removeFromCart(${c.id})">Remove</button>
+      </span>
+    </div>`).join('');
+  const totalAmt = cart.reduce((s,c)=>s+c.price,0);
+  total.textContent = '₱' + totalAmt.toLocaleString('en-PH');
+  // Update venue select
+  const sel = document.getElementById('bVenue');
+  if (sel && cart.length) sel.value = cart[0].name;
+}
+
+/* ══════════════════════════════════════════════
+   RENDER FUNCTIONS
+══════════════════════════════════════════════ */
+function renderPlacesGrid(filter='all') {
+  const grid = document.getElementById('placesGrid');
+  const items = filter === 'all' ? RECEPTIONS : RECEPTIONS.filter(r=>r.cat===filter);
+  grid.innerHTML = items.map(r => `
+    <div class="rec-card" data-cat="${r.cat}">
+      <div class="rec-img-wrap">
+        <img class="rec-img" src="${r.img}" alt="${r.name}" loading="lazy" onclick="openPlacesLightbox(${r.id-1})"/>
+        <div class="rec-price-badge">${r.priceLabel}</div>
+        <div class="rec-cat-badge">${r.cat.toUpperCase()}</div>
+      </div>
+      <div class="rec-body">
+        <h3 class="rec-name">${r.name}</h3>
+        <p class="rec-subtitle">${r.subtitle}</p>
+        <p class="rec-desc">${r.desc}</p>
+        <div class="rec-details">
+          <div class="rec-detail-row"><span>Capacity</span><span>${r.capacity}</span></div>
+          <div class="rec-detail-row"><span>Venue Size</span><span>${r.size}</span></div>
+          <div class="rec-detail-row"><span>Style</span><span>${r.style}</span></div>
+          <div class="rec-detail-row"><span>Availability</span><span>${r.avail}</span></div>
+        </div>
+        <button class="rec-book-btn" onclick="showPage('book')">Book Now →</button>
+      </div>
+    </div>`).join('');
+}
+
+function renderBookReceptions() {
+  const grid = document.getElementById('bookReceptionGrid');
+  grid.innerHTML = RECEPTIONS.map(r => `
+    <div class="rec-card" id="brec-${r.id}">
+      <div class="rec-img-wrap">
+        <img class="rec-img" src="${r.img}" alt="${r.name}" loading="lazy"/>
+        <div class="rec-price-badge">${r.priceLabel}</div>
+        <div class="rec-cat-badge">${r.cat.toUpperCase()}</div>
+      </div>
+      <div class="rec-body">
+        <h3 class="rec-name">${r.name}</h3>
+        <p class="rec-subtitle">${r.subtitle}</p>
+        <p class="rec-desc">${r.desc}</p>
+        <div class="rec-details">
+          <div class="rec-detail-row"><span>Capacity</span><span>${r.capacity}</span></div>
+          <div class="rec-detail-row"><span>Style</span><span>${r.style}</span></div>
+          <div class="rec-detail-row"><span>Availability</span><span>${r.avail}</span></div>
+        </div>
+        <button class="rec-book-btn" onclick="addToCart(${r.id})" id="btnrec-${r.id}">+ Add to Booking</button>
+      </div>
+    </div>`).join('');
+}
+
+function renderPackages() {
+  const grid = document.getElementById('packagesGrid');
+  grid.innerHTML = PACKAGES.map(p => `
+    <div class="pkg-card${p.featured?' featured':''}">
+      ${p.badge ? `<div class="pkg-badge">${p.badge}</div>` : ''}
+      <img class="pkg-img" src="${p.img}" alt="${p.name}" loading="lazy"/>
+      <p class="pkg-tier">${p.tier}</p>
+      <h3 class="pkg-name">${p.name}</h3>
+      <div class="pkg-price">${p.price} <small>/ event</small></div>
+      <div class="pkg-divider"></div>
+      <ul class="pkg-features">${p.features.map(f=>`<li>${f}</li>`).join('')}</ul>
+      <button class="btn-primary${p.featured?' btn-solid':''}" style="display:block;width:100%;text-align:center;" onclick="showPage('book')">Reserve Now</button>
+    </div>`).join('');
+}
+
+/* ══════════════════════════════════════════════
+   PAGE NAVIGATION
+══════════════════════════════════════════════ */
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(page+'-page').classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>{
+    a.classList.toggle('active-link', a.dataset.page===page);
+  });
+  window.scrollTo(0,0);
+  // init slideshows
+  if(page==='home') initHeroSlider();
+  if(page==='contact') initContactSlider();
+}
+
+/* ══════════════════════════════════════════════
+   SLIDERS
+══════════════════════════════════════════════ */
+function initHeroSlider() {
+  const slides = document.querySelectorAll('.hero-slide');
+  let cur = 0;
+  clearInterval(window._heroTimer);
+  window._heroTimer = setInterval(()=>{
+    slides[cur].classList.remove('active');
+    cur=(cur+1)%slides.length;
+    slides[cur].classList.add('active');
+  },5000);
+}
+
+function initContactSlider() {
+  const slides = document.querySelectorAll('.contact-hero-slide');
+  let cur = 0;
+  clearInterval(window._contactTimer);
+  window._contactTimer = setInterval(()=>{
+    slides[cur].classList.remove('active');
+    cur=(cur+1)%slides.length;
+    slides[cur].classList.add('active');
+  },5000);
+}
+
+/* ══════════════════════════════════════════════
+   PLACES LIGHTBOX
+══════════════════════════════════════════════ */
+let plbIdx = 0;
+function openPlacesLightbox(idx) {
+  plbIdx = idx;
+  document.getElementById('placesLightboxImg').src = RECEPTIONS[idx].img.replace('800','1400');
+  document.getElementById('placesLightbox').classList.add('open');
+}
+function closePlacesLightbox() { document.getElementById('placesLightbox').classList.remove('open'); }
+function placesLbPrev() { plbIdx=(plbIdx-1+RECEPTIONS.length)%RECEPTIONS.length; document.getElementById('placesLightboxImg').src=RECEPTIONS[plbIdx].img.replace('800','1400'); }
+function placesLbNext() { plbIdx=(plbIdx+1)%RECEPTIONS.length; document.getElementById('placesLightboxImg').src=RECEPTIONS[plbIdx].img.replace('800','1400'); }
+document.getElementById('placesLightbox').addEventListener('click',function(e){ if(e.target===this)closePlacesLightbox(); });
+
+/* ══════════════════════════════════════════════
+   GALLERY FILTER
+══════════════════════════════════════════════ */
+function filterPlaces(cat, btn) {
+  document.querySelectorAll('#placesFilter .filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPlacesGrid(cat);
+}
+
+/* ══════════════════════════════════════════════
+   TESTIMONIALS
+══════════════════════════════════════════════ */
+(function(){
+  const slides = document.querySelectorAll('#testimonials .testi-slide');
+  const dotsEl = document.getElementById('homeTesti');
+  let cur=0;
+  slides.forEach((_,i)=>{
+    const d=document.createElement('button');
+    d.className='testi-dot'+(i===0?' active':'');
+    d.onclick=()=>goT(i);
+    dotsEl.appendChild(d);
+  });
+  function goT(i){
+    slides[cur].classList.remove('active');
+    document.querySelectorAll('.testi-dot')[cur].classList.remove('active');
+    cur=i; slides[cur].classList.add('active');
+    document.querySelectorAll('.testi-dot')[cur].classList.add('active');
+  }
+  setInterval(()=>goT((cur+1)%slides.length),6000);
+})();
+
+/* ══════════════════════════════════════════════
+   SCROLL NAV
+══════════════════════════════════════════════ */
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);
+});
+
+/* ══════════════════════════════════════════════
+   NAV
+══════════════════════════════════════════════ */
+function toggleNav(){ document.getElementById('navLinks').classList.toggle('open'); }
+function closeNav(){ document.getElementById('navLinks').classList.remove('open'); }
+
+/* ══════════════════════════════════════════════
+   TOAST
+══════════════════════════════════════════════ */
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+/* ══════════════════════════════════════════════
+   CONTACT FORM
+══════════════════════════════════════════════ */
+function sendContactMessage(){
+  const name=document.getElementById('cName').value.trim();
+  const email=document.getElementById('cEmail').value.trim();
+  const msg=document.getElementById('cMessage').value.trim();
+  const msgEl=document.getElementById('contactMsg');
+  if(!name||!email||!msg){ msgEl.className='form-msg error'; msgEl.textContent='Please fill in all fields.'; return; }
+  const inquiry={name,email,message:msg,date:new Date().toLocaleDateString('en-PH')};
+  if(typeof DB!=='undefined') DB.saveInquiry(inquiry);
+  msgEl.className='form-msg success'; msgEl.textContent='✓ Message sent! We\'ll reply within 24 hours.';
+  document.getElementById('cName').value=''; document.getElementById('cEmail').value=''; document.getElementById('cMessage').value='';
+  showToast('✓ Message sent successfully!');
+}
+
+/* ══════════════════════════════════════════════
+   BOOKING FORM
+══════════════════════════════════════════════ */
+function submitBooking(){
+  const bride=document.getElementById('bBride').value.trim();
+  const groom=document.getElementById('bGroom').value.trim();
+  const phone=document.getElementById('bPhone').value.trim();
+  const email=document.getElementById('bEmail').value.trim();
+  const date=document.getElementById('bDate').value;
+  const guests=document.getElementById('bGuests').value;
+  const pkg=document.getElementById('bPackage').value;
+  const venue=document.getElementById('bVenue').value;
+  const notes=document.getElementById('bNotes').value.trim();
+  const msgEl=document.getElementById('bookMsg');
+  if(!bride||!groom||!email||!date||!pkg){ msgEl.className='form-msg error'; msgEl.textContent='Please fill in all required fields (Bride, Groom, Email, Date, Package).'; return; }
+  const venuesList = cart.length ? cart.map(c=>c.name).join(', ') : venue;
+  const booking={id:Date.now(),bride,groom,phone,email,date,guests,package:pkg,venue:venuesList,notes,status:'Pending',submitted:new Date().toLocaleString('en-PH')};
+  if(typeof DB!=='undefined') DB.saveBooking(booking);
+  msgEl.className='form-msg success'; msgEl.textContent='🎉 Booking request submitted! We will contact you within 24 hours.';
+  ['bBride','bGroom','bPhone','bEmail','bDate','bNotes'].forEach(id=>document.getElementById(id).value='');
+  document.getElementById('bPackage').value=''; document.getElementById('bVenue').value='';
+  cart=[];updateCart();
+  showToast('🎉 Booking submitted successfully!');
+}
+
+/* ══════════════════════════════════════════════
+   ADMIN
+══════════════════════════════════════════════ */
+function toggleAdmin(){
+  const p=document.getElementById('admin-panel');
+  p.style.display=p.style.display==='none'?'block':'none';
+}
+function checkAdminPass(){
+  const pass=document.getElementById('adminPass').value;
+  const err=document.getElementById('adminErr');
+  const adminPass=typeof DB!=='undefined'?DB.ADMIN_PASS:'Angelgrace050422';
+  if(pass===adminPass){
+    document.getElementById('adminLogin').style.display='none';
+    document.getElementById('adminDashboard').style.display='block';
+    renderBookingsTable();
+  } else { err.textContent='Incorrect password. Please try again.'; }
+}
+function renderBookingsTable(){
+  const bookings=typeof DB!=='undefined'?DB.getBookings():[];
+  const tbody=document.getElementById('bookingsBody');
+  if(!bookings.length){ tbody.innerHTML='<tr><td colspan="10" class="no-bookings">No bookings yet.</td></tr>'; return; }
+  tbody.innerHTML=bookings.map((b,i)=>`
+    <tr>
+      <td>${i+1}</td><td>${b.bride}</td><td>${b.groom}</td><td>${b.date}</td><td>${b.package}</td>
+      <td>${b.venue||'—'}</td><td>${b.guests||'—'}</td><td>${b.email}</td>
+      <td><span class="status-badge ${b.status==='Confirmed'?'status-confirmed':'status-pending'}">${b.status}</span></td>
+      <td>${b.status==='Pending'?`<button onclick="confirmBkg(${b.id})" style="background:transparent;border:1px solid #5ccea0;color:#5ccea0;padding:0.25rem 0.6rem;font-size:0.6rem;letter-spacing:1px;cursor:pointer;font-family:'Josefin Sans',sans-serif;">Confirm</button>`:'✓'}</td>
+    </tr>`).join('');
+}
+function confirmBkg(id){
+  if(typeof DB!=='undefined') DB.confirmBooking(id);
+  renderBookingsTable();
+  showToast('✓ Booking confirmed!');
+}
+
+/* ══════════════════════════════════════════════
+   REVEAL ON SCROLL
+══════════════════════════════════════════════ */
+const revealObs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('visible'); revealObs.unobserve(e.target); } });
+},{threshold:0.12});
+document.querySelectorAll('.reveal').forEach(el=>revealObs.observe(el));
+
+/* ══════════════════════════════════════════════
+   FLOATING CHAT BOT
+══════════════════════════════════════════════ */
+const BOT_RESPONSES = {
+  default: ["Thank you for reaching out! 🌊 Our team will get back to you shortly. You can also call us at +63 917 XXX XXXX.", "I'd be happy to help! For immediate assistance, feel free to browse our packages or use the Book Now page to submit a request.", "Great question! Please feel free to message us directly or explore our website for all the details about Amaya View."],
+  packages: ["We offer 8 beautiful packages ranging from ₱65,000 (Intimate Cove, up to 30 guests) to ₱320,000 (Tropical Luxe, up to 500 guests). Click 'Packages' in the menu to see all options! ✦", "Our most popular package is the Coral Package at ₱155,000 — perfect for up to 120 guests with full venue access, 3-course dinner, and an overnight honeymoon suite! 🌸"],
+  pricing: ["Our packages start at ₱65,000 for our Intimate Cove package (up to 30 guests) and go up to ₱320,000 for the grand Tropical Luxe experience (up to 500 guests). Venue rentals are also available separately.", "Prices vary by package and venue. Visit our Packages page for a full breakdown, or contact us for a custom quote tailored to your dream wedding! 💛"],
+  book: ["Booking is easy! Simply click 'Book Now' in the navigation menu, browse our reception venues, add your favorites to your booking, fill in your details, and submit. We'll confirm within 24 hours! 🎉", "You can book directly on our website! Go to the Book Now page, select your preferred venue and package, and submit your reservation. Our team will reach out to confirm."],
+  venues: ["We have 20 stunning reception venues! From intimate beach coves and garden pavilions to grand ballrooms and over-water decks. Visit our 'Places' page to explore all of them with full details and pricing. 🏖️", "Our venues range from the private Sunrise Cove (up to 60 guests) to the grand Amaya Grand Pavilion (up to 500 guests). There's a perfect space for every celebration!"],
+  hello: ["Hello! Welcome to Amaya View 🌊 — CDO's premier beach wedding venue. How can I help you plan your dream day?", "Hi there! 💛 We're so glad you're here. Whether you're exploring venues, asking about packages, or ready to book — we're here to help!"],
+  contact: ["You can reach us at +63 917 XXX XXXX (Viber/Call), or email us at hello@amayaview.com. Our office is open Mon–Sat, 8AM–6PM.", "Head over to our Contact page for all our details, or send a message right here and our team will respond within 24 hours! 📞"]
+};
+
+function getBotReply(msg) {
+  const m = msg.toLowerCase();
+  if (m.includes('package') || m.includes('tier')) return randArr(BOT_RESPONSES.packages);
+  if (m.includes('price') || m.includes('cost') || m.includes('how much') || m.includes('₱')) return randArr(BOT_RESPONSES.pricing);
+  if (m.includes('book') || m.includes('reserv') || m.includes('schedule')) return randArr(BOT_RESPONSES.book);
+  if (m.includes('venue') || m.includes('place') || m.includes('location') || m.includes('hall')) return randArr(BOT_RESPONSES.venues);
+  if (m.includes('hello') || m.includes('hi') || m.includes('hey') || m.includes('good')) return randArr(BOT_RESPONSES.hello);
+  if (m.includes('contact') || m.includes('call') || m.includes('phone') || m.includes('email')) return randArr(BOT_RESPONSES.contact);
+  return randArr(BOT_RESPONSES.default);
+}
+
+function randArr(arr) { return arr[Math.floor(Math.random()*arr.length)]; }
+
+let chatOpen = false;
+function toggleChat() {
+  chatOpen = !chatOpen;
+  document.getElementById('chatWindow').classList.toggle('open', chatOpen);
+  document.getElementById('chatBadge').style.display = chatOpen ? 'none' : 'flex';
+  if (chatOpen && !document.getElementById('chatMessages').children.length) {
+    setTimeout(()=>addBotMsg("Hello! 🌊 Welcome to Amaya View! I'm your digital concierge. How can I help you plan your dream beach wedding today?"), 400);
+  }
+}
+
+function addBotMsg(text) {
+  const msgs = document.getElementById('chatMessages');
+  const el = document.createElement('div');
+  el.className = 'chat-msg bot';
+  el.textContent = text;
+  msgs.appendChild(el);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function addUserMsg(text) {
+  const msgs = document.getElementById('chatMessages');
+  const el = document.createElement('div');
+  el.className = 'chat-msg user';
+  el.textContent = text;
+  msgs.appendChild(el);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function addTyping() {
+  const msgs = document.getElementById('chatMessages');
+  const el = document.createElement('div');
+  el.className = 'chat-msg typing';
+  el.id = 'typingIndicator';
+  el.textContent = 'Amaya is typing…';
+  msgs.appendChild(el);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function removeTyping() {
+  const el = document.getElementById('typingIndicator');
+  if (el) el.remove();
+}
+
+function sendChatMsg() {
+  const input = document.getElementById('chatInput');
+  const text = input.value.trim();
+  if (!text) return;
+  addUserMsg(text);
+  input.value = '';
+  addTyping();
+  setTimeout(()=>{
+    removeTyping();
+    addBotMsg(getBotReply(text));
+  }, 900 + Math.random()*600);
+}
+
+function sendQuick(text) {
+  if (!chatOpen) toggleChat();
+  setTimeout(()=>{
+    addUserMsg(text);
+    addTyping();
+    setTimeout(()=>{
+      removeTyping();
+      addBotMsg(getBotReply(text));
+    }, 900);
+  }, chatOpen ? 0 : 500);
+}
+
+/* ══════════════════════════════════════════════
+   INIT
+══════════════════════════════════════════════ */
+initHeroSlider();
+renderPlacesGrid();
+renderBookReceptions();
+renderPackages();
+
+document.addEventListener('keydown', e => {
+  if(e.key==='Escape') closePlacesLightbox();
+  if(e.key==='ArrowLeft') placesLbPrev();
+  if(e.key==='ArrowRight') placesLbNext();
+});
+</script>
+</body>
+</html>
